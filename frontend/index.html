@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoproVote | Assemblée générale</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h1>Copro<span>Vote</span></h1>
+        <p>Blockchain Governance</p>
+
+        <nav>
+            <a href="#dashboard">Tableau de bord</a>
+            <a href="#syndic">Espace syndic</a>
+            <a href="#resolutions">Résolutions</a>
+        </nav>
+
+        <div class="network">
+            <span class="dot"></span>
+            Réseau Ethereum local
+        </div>
+    </aside>
+
+    <main id="dashboard">
+
+        <header>
+            <div>
+                <p class="subtitle">ASSEMBLÉE GÉNÉRALE 2026</p>
+                <h2>Tableau de bord</h2>
+            </div>
+
+            <span id="status">Non connecté</span>
+        </header>
+
+        <section class="panel">
+            <h3>Connexion au portefeuille</h3>
+
+            <select id="account"></select>
+
+            <button id="connect">
+                Connecter le compte
+            </button>
+
+            <p id="role">Rôle : non connecté</p>
+            <p id="wallet"></p>
+        </section>
+
+        <section class="stats">
+            <article>
+                <p>Copropriétaires</p>
+                <h2 id="owners">--</h2>
+            </article>
+
+            <article>
+                <p>Total des tantièmes</p>
+                <h2 id="supply">--</h2>
+            </article>
+
+            <article>
+                <p>Mes jetons disponibles</p>
+                <h2 id="balance">--</h2>
+            </article>
+        </section>
+
+        <section class="panel" id="syndic">
+            <h3>Administration du syndic</h3>
+
+            <label>Intitulé de la résolution</label>
+            <input id="resolutionTitle"
+                   placeholder="Ex : Rénovation de la façade">
+
+            <label>Type de majorité</label>
+
+            <select id="majority">
+                <option value="0">Article 24 - Majorité simple</option>
+                <option value="1">Article 25 - Majorité absolue</option>
+                <option value="2">Article 26 - Double majorité</option>
+            </select>
+
+            <button id="create">
+                Créer une résolution
+            </button>
+        </section>
+
+        <section id="resolutions">
+            <h3>Résolutions de l'assemblée générale</h3>
+            <div id="resolutionList"></div>
+        </section>
+
+        <p id="message"></p>
+
+        <footer>
+            CoproVote © 2026 — Ethereum & Smart Contracts
+        </footer>
+
+    </main>
+
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>
