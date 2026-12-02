@@ -1,13 +1,94 @@
-# Copropriété Blockchain — V1
-Prototype pédagogique, non audité. 20 wallets fictifs, 3600 tantièmes, 1 jeton = 1 tantième. Quatre bibliothèques OpenZeppelin requises. Node 22 LTS recommandé pour Hardhat 2 (version 26 non validée ici).
+# CoproVote — Application décentralisée de gestion des assemblées générales
 
-Dans PowerShell, depuis ce dossier :
-```
-npm.cmd install
-npm.cmd run compile
-npm.cmd test
-```
-Pour déployer localement : premier terminal `npx.cmd hardhat node`, deuxième terminal `npm.cmd run deploy`. Ne jamais utiliser les clés de test sur un réseau réel.
+## Présentation du projet
 
-## Hypothèses V1
-Registre figé après initialisation, une résolution active à la fois, mandat par résolution à un copropriétaire autorisé. Le propriétaire des jetons doit approuver le contrat ERC20 avant le vote, même délégué. Le mandat ne transfère pas les jetons. Le syndic finalise puis clôture (restitution automatique dans la transaction de clôture). Les résultats restent consultables. Majorités pédagogiques, pas une implémentation juridique exhaustive. Pas de transferts libres. Les 20 comptes sont générés par Hardhat. Les rôles administratifs doivent être utilisés avec prudence : ne pas révoquer les droits des copropriétaires pendant une AG. Interface, budget gas, tests exhaustifs et déploiement public restent à faire. Aucun test de compilation exécuté lors de la création de cette archive. Après installation, partager package-lock.json sur GitHub, jamais node_modules.
+CoproVote est une application blockchain permettant de dématérialiser les votes d'une assemblée générale de copropriété.
+
+Le prototype repose sur 20 copropriétaires disposant collectivement de 3 600 tantièmes, représentés par des jetons ERC-20.
+
+## Technologies utilisées
+
+- HTML5, CSS3 et JavaScript : interface web.
+- Solidity : développement des smart contracts.
+- OpenZeppelin : ERC20, AccessControl, Ownable et ReentrancyGuard.
+- ethers.js : communication avec la blockchain.
+- Hardhat : déploiement local et tests automatisés.
+- Remix IDE : développement et expérimentation des contrats.
+- GitHub : versionnement du projet.
+
+## Architecture
+
+- `Registry.sol` : registre des copropriétaires et gestion des droits.
+- `TantiemeToken.sol` : représentation des tantièmes sous forme de jetons.
+- `AGVoting.sol` : gestion des résolutions, votes et restitution des jetons.
+- `frontend/` : interface web CoproVote.
+
+## Installation et lancement
+
+Prérequis : Node.js, npm, Git, VS Code et l'extension Live Server.
+
+Depuis le dossier `Copropriete-Blockchain_TP2`, installer les dépendances :
+
+```bash
+npm install
+```
+
+Dans un premier terminal, lancer la blockchain locale :
+
+```bash
+npx hardhat node
+```
+
+Dans un deuxième terminal, déployer les contrats :
+
+```bash
+npx hardhat run scripts/deploy.js --network localhost
+```
+
+Vérifier que les adresses obtenues correspondent à celles configurées dans `frontend/app.js`. Les actualiser si nécessaire.
+
+Ouvrir ensuite `frontend/index.html` avec Live Server depuis VS Code.
+
+Conserver le terminal Hardhat ouvert pendant toute la démonstration.
+
+## Fonctionnalités
+
+**Espace syndic :**
+
+- Création des résolutions.
+- Sélection du type de majorité.
+- Consultation des résultats.
+- Finalisation et clôture des résolutions.
+
+**Espace copropriétaire :**
+
+- Connexion à un compte Ethereum de test.
+- Consultation du solde de jetons.
+- Vote POUR, CONTRE ou ABSTENTION.
+- Verrouillage temporaire des jetons.
+- Restitution automatique après clôture.
+- Réutilisation des jetons pour les résolutions suivantes.
+
+## Tests automatisés
+
+```bash
+npx hardhat test
+```
+
+Résultat obtenu : 1 passing (768 ms).
+
+Le scénario automatisé couvre la distribution des jetons, la délégation, le rejet du double vote et la restitution des jetons.
+
+## Limites du prototype
+
+L'application fonctionne sur une blockchain Ethereum locale avec des comptes de test. Elle ne manipule pas de véritables fonds.
+
+La délégation est testée côté smart contract mais n'est pas intégrée à l'interface web. Les règles de majorité constituent une modélisation simplifiée et ne garantissent pas une conformité juridique complète.
+
+Le redémarrage du réseau Hardhat réinitialise les données locales.
+
+## Équipe
+
+- Donia Gheyouche
+- Axel Remillat
+- Magaret Ngwanya
